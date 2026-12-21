@@ -1,7 +1,7 @@
 {
   "name": "codex-usage",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Codex rate limits and local token usage on a bridgething Car Thing. Cross-platform (macOS / Windows / Linux) daemon + webapp, read-only against ~/.codex.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "codex-usage-daemon",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Mac host daemon: read-only Codex usage (rate limits + local token totals) from ~/.codex/sessions rollout files, served over WS/HTTP for the Car Thing webapp.",

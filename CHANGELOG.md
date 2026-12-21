@@ -12,3 +12,8 @@
 - Fix: webapp now always connects to the daemon at `127.0.0.1:8791`
   instead of the page host (`8891` gateway), so live data actually loads.
 - Fix: store catalog URLs and re-release entry replacement.
+
+## 0.1.2
+
+- Version bump only: fresh catalog entry so store clients pick up the
+  0.1.1 build with a size/hash generated from the actual zip.
