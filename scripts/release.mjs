@@ -38,8 +38,10 @@ const versions = appEntry?.versions ?? [];
 const entry = {
   version,
   released_at: now,
+  // Pages source is the docs/ folder, so its contents are served at the
+  // site root — URLs are root-relative, NOT under /docs/.
   download: {
-    url: `${urlBase}/docs/${zipName}`,
+    url: `${urlBase}/${zipName}`,
     size: bytes.length,
     sha256,
   },
@@ -56,14 +58,14 @@ const catalog = {
     name: 'codex-usage',
     description: 'Codex rate limits and local token usage on a Spotify Car Thing.',
     homepage: urlBase,
-    icon: `${urlBase}/docs/icon.svg`,
+    icon: `${urlBase}/icon.svg`,
   },
   apps: [{
     id: manifest.id,
     name: manifest.name,
     description: manifest.description,
     author: 'Scott Balentine',
-    icon: `${urlBase}/docs/icon.svg`,
+    icon: `${urlBase}/icon.svg`,
     homepage: urlBase,
     source: urlBase,
     versions,
@@ -72,4 +74,4 @@ const catalog = {
 };
 writeFileSync(join(repoDir, 'docs', 'catalog.v1.json'), JSON.stringify(catalog, null, 2) + '\n');
 console.log(`wrote docs/catalog.v1.json — ${zipName} sha256 ${sha256.slice(0, 12)}… (${bytes.length} bytes)`);
-console.log(`add this source in BridgeThing Desktop: ${urlBase}/docs/catalog.v1.json`);
+console.log(`add this source in BridgeThing Desktop: ${urlBase}/catalog.v1.json`);

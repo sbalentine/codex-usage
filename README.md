@@ -58,9 +58,11 @@ node scripts/release.mjs --url-base https://<you>.github.io/codex-usage
 ```
 
 That regenerates `docs/catalog.v1.json` with the zip's SHA-256 and size.
-Enable GitHub Pages on `docs/` and add the catalog URL as a source in
-BridgeThing Desktop. The zip is committed so downloads are plain raw
-files, matching how claude-thing publishes.
+Enable GitHub Pages on `docs/` (branch `main`, folder `/docs`). Because
+Pages serves that folder's contents at the site root, the catalog URL is
+`<url-base>/catalog.v1.json` — no `/docs/` in the path. Add it as a
+source in BridgeThing Desktop. The zip is committed so downloads are
+plain static files.
 
 ## Data notes
 

@@ -1,11 +1,11 @@
 {
   "schema": "catalog.v1",
-  "updated_at": "2026-12-21T02:40:16Z",
+  "updated_at": "2026-12-21T03:02:28Z",
   "repo": {
     "name": "codex-usage",
     "description": "Codex rate limits and local token usage on a Spotify Car Thing.",
     "homepage": "https://sbalentine.github.io/codex-usage",
-    "icon": "https://sbalentine.github.io/codex-usage/docs/icon.svg"
+    "icon": "https://sbalentine.github.io/codex-usage/icon.svg"
   },
   "apps": [
     {
@@ -13,7 +13,7 @@
       "name": "Codex Usage",
       "description": "Codex rate limits and local token usage on the Car Thing",
       "author": "Scott Balentine",
-      "icon": "https://sbalentine.github.io/codex-usage/docs/icon.svg",
+      "icon": "https://sbalentine.github.io/codex-usage/icon.svg",
       "homepage": "https://sbalentine.github.io/codex-usage",
       "source": "https://sbalentine.github.io/codex-usage",
       "versions": [
