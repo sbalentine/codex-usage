@@ -41,6 +41,15 @@ function writeFile(file, content) {
 console.log(`Codex Usage install — platform: ${process.platform}, node: ${node}, device: ${device}:${port}`);
 console.log('services:', platformServices().join(', '));
 
+// Dedicated SSH key for the tunnel; tunnel.sh/ps1 use it by default.
+// Authorize the public key on the device once (see README) — the tunnel
+// itself is loopback-only, so this key is never exposed to the device.
+const sshKey = path.join(os.homedir(), '.ssh', isWin ? 'id_ed25519_codexusage' : 'id_ed25519_codexusage');
+if (!fs.existsSync(sshKey)) {
+  console.log('generating dedicated SSH key for the tunnel…');
+  if (!dryRun) run(isWin ? 'ssh-keygen.exe' : 'ssh-keygen', ['-t', 'ed25519', '-f', sshKey, '-N', '', '-C', 'codex-usage-tunnel']);
+}
+
 if (!skipBuild) {
   for (const sub of ['webpage', 'daemon']) {
     const nm = path.join(repo, sub, 'node_modules');

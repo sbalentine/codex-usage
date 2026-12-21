@@ -12,8 +12,9 @@ if (-not $Device) { $Device = '10.42.1.178' }
 
 $ssh = (Get-Command ssh.exe -ErrorAction Stop).Source
 $knownHosts = Join-Path $env:USERPROFILE '.ssh\known_hosts_carthing'
+$sshKey = Join-Path $env:USERPROFILE '.ssh\id_ed25519_codexusage'
 
-& $ssh -N `
+& $ssh -i $sshKey -o IdentitiesOnly=yes -N `
   -R "${Port}:127.0.0.1:${Port}" `
   -o ExitOnForwardFailure=yes `
   -o ServerAliveInterval=15 `
