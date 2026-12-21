@@ -49,7 +49,9 @@ const entry = {
   min_libbridgething_version: '0.8.0',
   changelog: 'Codex rate limits and local token usage from ~/.codex rollout files. Needs the Mac daemon from the repo.',
 };
-if (!versions.some((v) => v.version === version)) versions.unshift(entry);
+const existingIdx = versions.findIndex((v) => v.version === version);
+if (existingIdx >= 0) versions[existingIdx] = entry; // re-release: replace, don't keep a stale URL
+else versions.unshift(entry);
 
 const catalog = {
   schema: 'catalog.v1',

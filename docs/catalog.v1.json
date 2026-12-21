@@ -1,6 +1,6 @@
 {
   "schema": "catalog.v1",
-  "updated_at": "2026-12-21T03:02:28Z",
+  "updated_at": "2026-12-21T03:03:21Z",
   "repo": {
     "name": "codex-usage",
     "description": "Codex rate limits and local token usage on a Spotify Car Thing.",
@@ -19,11 +19,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "released_at": "2026-12-21T01:43:54Z",
+          "released_at": "2026-12-21T03:03:21Z",
           "download": {
-            "url": "https://scottbalentine.github.io/codex-usage/docs/codex-usage-v0.1.0.zip",
-            "size": 5109,
-            "sha256": "64d8bbe52dcec7f74f177cee96c7c2f5f81170193b2c9c6dc9516592e2ed9d8b"
+            "url": "https://sbalentine.github.io/codex-usage/codex-usage-v0.1.0.zip",
+            "size": 5110,
+            "sha256": "cfad63fa460cdac03aa3d5a6b7a00ebbc97abbf0425c28557ce5e26be773f748"
           },
           "permissions": [],
           "min_libbridgething_version": "0.8.0",
