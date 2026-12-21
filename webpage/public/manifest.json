@@ -1,0 +1,10 @@
+{
+  "id": "4346c842-5166-4ca3-bafe-5867ef26ab1b",
+  "name": "Codex Usage",
+  "version": "0.1.0",
+  "description": "Codex rate limits and local token usage on the Car Thing",
+  "icon": "icon.svg",
+  "config": [],
+  "permissions": [],
+  "art": { "heroPx": 248, "thumbPx": 96 }
+}

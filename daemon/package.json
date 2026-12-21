@@ -1,0 +1,18 @@
+{
+  "name": "codex-usage-daemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mac host daemon: read-only Codex usage (rate limits + local token totals) from ~/.codex/sessions rollout files, served over WS/HTTP for the Car Thing webapp.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"test/*.test.js\"",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

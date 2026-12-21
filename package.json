@@ -1,0 +1,21 @@
+{
+  "name": "codex-usage",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Codex rate limits and local token usage on a bridgething Car Thing. Mac daemon + webapp, read-only against ~/.codex.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix webpage install && npm --prefix daemon install",
+    "build": "npm --prefix webpage run build",
+    "dev": "npm --prefix webpage run dev",
+    "start": "npm --prefix daemon start",
+    "test": "npm --prefix daemon test",
+    "smoke": "npm --prefix daemon run smoke",
+    "share": "npm --prefix webpage run build && node scripts/share.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.2"
+  }
+}

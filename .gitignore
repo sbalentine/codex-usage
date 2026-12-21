@@ -1,0 +1,8 @@
+node_modules/
+webpage/dist/
+daemon/.daemon.pid
+daemon/logs/
+*.log
+.DS_Store
+codex-usage-*.zip
+!docs/*.zip
