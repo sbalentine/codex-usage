@@ -33,4 +33,4 @@ walk(distDir);
 const outPath = join(repoDir, `${name}-v${version}.zip`);
 writeFileSync(outPath, zipSync(files, { level: 9 }));
 console.log(`wrote ${relative(process.cwd(), outPath)} (${Object.keys(files).length} files)`);
-console.log('Install: BridgeThing Desktop → Store → Install a local bundle, then start the daemon (mac/install.sh).');
+console.log('Install: BridgeThing Desktop → Store → Install a local bundle, then run `npm install` (daemon + tunnel service).');

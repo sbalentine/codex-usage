@@ -1,10 +1,10 @@
 import './styles.css';
 
 // Codex Usage — fullscreen 800×480 view for the Car Thing.
-// Talks to the Mac daemon over WS (same hello/request protocol as
+// Talks to the daemon over WS (same hello/request protocol as
 // claude-thing): codex.usage.get, then live codex.usage.update events.
 // On the device the daemon is reached at 127.0.0.1 via the SSH reverse
-// tunnel (see mac/tunnel.sh); in a browser preview, use `npm run dev` and
+// tunnel (see scripts/tunnel.sh / scripts/tunnel.ps1); in a browser preview, use `npm run dev` and
 // point VITE_DAEMON_URL at the daemon, or add ?demo=1 for fixture data.
 
 const DEMO = new URLSearchParams(location.search).has('demo');

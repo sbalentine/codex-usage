@@ -8,7 +8,7 @@ read **only** from the rollout files Codex already writes to
 writes to Codex data.
 
 Modelled on [jstgnkl/bridgething-claude](https://github.com/jstgnkl/bridgething-claude)
-(same Mac-daemon + webapp + SSH-tunnel shape), but usage-only and
+(same host-daemon + webapp + SSH-tunnel shape), but usage-only and
 read-only. A separate [Codex Pulse](https://github.com/Paperclippings/codex-pulse)
 app also exists for chats/alerts; this one is the usage dashboard.
 
@@ -21,28 +21,33 @@ app also exists for chats/alerts; this one is the usage dashboard.
   (`/api/usage`, `/status`, the webapp) and WS (`/ws`) on `127.0.0.1:8791`.
 - **Webapp** (`webpage/`, vanilla Vite) renders fullscreen 800×480,
   updates live over WS, and shows a demo with `?demo=1`.
-- **Tunnel** (`mac/tunnel.sh`): a reverse SSH tunnel puts the daemon at
-  `127.0.0.1:8791` on the device, so the kiosk browser reaches it directly
-  without exposing the daemon to the network.
+- **Tunnel** (`scripts/tunnel.sh` / `scripts/tunnel.ps1`): a reverse SSH
+  tunnel puts the daemon at `127.0.0.1:8791` on the device, so the kiosk
+  browser reaches it directly without exposing the daemon to the network.
 
 ## Install (personal use)
 
-You need a Mac, a Car Thing running bridgething, and Codex used at least
-once (so `~/.codex/sessions/` exists).
+Works on **macOS, Windows, and Linux**. You need a Car Thing running
+bridgething, Node ≥18, and Codex used at least once (so
+`~/.codex/sessions/` exists). On Windows, also enable the OpenSSH client
+(Settings → Apps → Optional features) and set up passwordless root SSH
+to the device.
 
 ```sh
 git clone <this repo> && cd codex-usage
-npm run install:all
 npm run smoke        # boots the daemon against your real ~/.codex
-./mac/install.sh     # LaunchAgents: daemon + tunnel
+npm install          # installs deps, builds the webapp, registers the
+                     # daemon + tunnel service (LaunchAgents / Scheduled
+                     # Tasks / systemd --user) — no admin rights needed
 npm run share        # builds and writes codex-usage-v0.1.0.zip
 ```
 
 Then in **BridgeThing Desktop → Store → Install a local bundle**, pick the
-zip. The tunnel starts the daemon on the device; usage appears within a
-poll or two. Undo with `./mac/uninstall.sh`.
+zip. The service starts the daemon and the tunnel at login; usage appears
+within a poll or two. Undo with `npm run uninstall`. Preview the install
+without changing anything: `node scripts/install.mjs --dry-run`.
 
-Dev preview without a device: `npm run dev` (webpage) with
+Dev preview without a device: `npm run dev` (webapp) with
 `VITE_DAEMON_URL=ws://127.0.0.1:8791/ws`, or add `?demo=1`.
 
 ## Publish to the bridgething store
