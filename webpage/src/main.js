@@ -3,14 +3,15 @@ import './styles.css';
 // Codex Usage — fullscreen 800×480 view for the Car Thing.
 // Talks to the daemon over WS (same hello/request protocol as
 // claude-thing): codex.usage.get, then live codex.usage.update events.
-// On the device the daemon is reached at 127.0.0.1 via the SSH reverse
-// tunnel (see scripts/tunnel.sh / scripts/tunnel.ps1); in a browser preview, use `npm run dev` and
-// point VITE_DAEMON_URL at the daemon, or add ?demo=1 for fixture data.
+// The daemon is ALWAYS at 127.0.0.1:8791: on the device it arrives via
+// the SSH reverse tunnel (scripts/tunnel.sh / tunnel.ps1), and the page
+// itself is served by the bridgething gateway on 8891 — whose /ws is a
+// different protocol, so a host-relative URL silently breaks live data.
+// (claude-thing hardcodes its daemon port for the same reason.)
+// Override with VITE_DAEMON_URL, or add ?demo=1 for fixture data.
 
 const DEMO = new URLSearchParams(location.search).has('demo');
-const DAEMON_URL =
-  import.meta.env?.VITE_DAEMON_URL ||
-  (location.protocol.startsWith('http') ? `ws://${location.host}/ws` : 'ws://127.0.0.1:8791/ws');
+const DAEMON_URL = import.meta.env?.VITE_DAEMON_URL || 'ws://127.0.0.1:8791/ws';
 
 const app = document.getElementById('app');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
